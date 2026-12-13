@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <title>casaKIKA · Cocina Artesanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F6F1E7;
+      --bg-pill: #EFE8DA;
+      --ink: #1A1918;
+      --ink-muted: #5F5A52;
+      --accent: #C86D44;
+      --accent-dark: #A95632;
+      --sage: #4E7A5B;
+      --border: #E8E0D2;
+      --radius-euler: 26px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 8px 24px rgba(26, 25, 24, 0.06);
+      --shadow-float: 0 14px 32px rgba(26, 25, 24, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      padding-bottom: 100px;
+    }
+
+    .handwritten {
+      font-family: 'Caveat', cursive;
+      letter-spacing: 0.01em;
+    }
+
+    /* Aviso superior */
+    .top-banner {
+      background: var(--bg-soft);
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Cabecera fija */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(253, 251, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: none;
+    }
+    @media (min-width: 600px) { .brand-sub { display: inline; } }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      height: 40px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.admin-pill {
+      background: var(--ink);
+      color: var(--bg-cream);
+      border-color: var(--ink);
+    }
+
+    /* Barra horizontal fija de 26 categorías */
+    .cat-strip-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 12px 10px;
+    }
+
+    .cat-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 4px;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .cat-chip svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .cat-chip.active {
+      background: var(--ink);
+      color: var(--bg-cream);
+      border-color: var(--ink);
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Hero bienvenida */
+    .hero-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-euler);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-text h1 {
+      font-size: 1.9rem;
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+
+    .hero-text p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      max-width: 620px;
+    }
+
+    .insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* Buscador y filtros dietéticos */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+    }
+
+    .diet-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .diet-pill {
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .diet-pill.active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+
+    /* Vitrina visual de categorías (con foto + velo crema) */
+    .section-title {
+      font-size: 1.75rem;
+      margin: 8px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .cat-card {
+      position: relative;
+      height: 112px;
+      border-radius: var(--radius-euler);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      background-color: var(--bg-soft);
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.15s ease;
+    }
+    .cat-card:active { transform: scale(0.97); }
+    .cat-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(253, 251, 247, 0.58) 0%, rgba(253, 251, 247, 0.88) 72%, rgba(253, 251, 247, 0.96) 100%);
+    }
+    .cat-card-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cat-card-inner svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 1.8;
+    }
+    .cat-card-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .cat-card-count {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Cuadrícula de productos */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .prod-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-euler);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .prod-img-wrap {
+      position: relative;
+      height: 185px;
+      background: var(--bg-soft);
+      cursor: pointer;
+    }
+
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prod-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+
+    .badge-soldout {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(26, 25, 24, 0.86);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .prod-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .prod-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .prod-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .prod-desc {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .tag-badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .allergen-line {
+      font-size: 0.73rem;
+      color: #8A4B38;
+      background: #FDF3EE;
+      padding: 4px 9px;
+      border-radius: 12px;
+    }
+
+    .prod-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prod-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .prod-format {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary:disabled { background: #C7BFB3; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Botón flotante de cesta */
+    .floating-cart {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      background: var(--ink);
+      color: var(--bg-cream);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 14px 24px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .floating-cart.hidden { display: none; }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(26, 25, 24, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-cream);
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 28px 28px 0 0;
+      padding: 22px 20px 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-float);
+    }
+    @media (min-width: 640px) {
+      .modal-card { border-radius: var(--radius-euler); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title { font-size: 1.8rem; line-height: 1; }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Formularios */
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    /* Pestañas internas de modal */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg-cream);
+      border-color: var(--ink);
+    }
+
+    /* Ítems cesta e historial */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-euler);
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-banner" id="topBanner">
+    Pedidos por encargo · Elaboración artesanal · Consulta disponibilidad por WhatsApp
+  </div>
+
+  <header class="sticky-header">
+    <div class="header-main">
+      <a class="brand" onclick="resetFilters()">
+        <span class="brand-title handwritten" id="brandTitle">casaKIKA</span>
+        <span class="brand-sub">Cocina artesanal</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" id="favFilterBtn" onclick="toggleFavFilter()" title="Ver favoritos">
+          ♡ <span id="favCountBadge">0</span>
+        </button>
+        <button class="icon-btn" id="accountBtn" onclick="openAccountModal()">
+          👤 <span id="accountBtnLabel">Entrar</span>
+        </button>
+        <button class="icon-btn admin-pill" id="adminBtn" style="display:none;" onclick="openAdminModal()">
+          ⚙️ Gestión
+        </button>
+      </div>
+    </div>
+    <div class="cat-strip-wrap">
+      <div class="cat-strip" id="catStrip"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="hero-text">
+        <h1 class="handwritten" id="heroHeading">Hecho en casa, sin prisas</h1>
+        <p id="welcomeMsg">Cocina casera con ingredientes claros, alérgenos visibles y trato directo por WhatsApp.</p>
+      </div>
+      <a class="insta-link" id="instaLink" href="https://www.instagram.com/cocinacasakika/" target="_blank" rel="noopener">
+        📸 Instagram
+      </a>
+    </section>
+
+    <section class="controls-bar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" placeholder="Buscar croquetas, mermelada, mojo, pan..." oninput="renderProducts()" />
+      </div>
+      <div class="diet-pills">
+        <button class="diet-pill" data-diet="vegano" onclick="toggleDiet('vegano', this)">🌱 Vegano</button>
+        <button class="diet-pill" data-diet="sin_gluten" onclick="toggleDiet('sin_gluten', this)">🌾🚫 Sin gluten</button>
+        <button class="diet-pill" data-diet="sin_lactosa" onclick="toggleDiet('sin_lactosa', this)">🥛🚫 Sin lactosa</button>
+      </div>
+    </section>
+
+    <div id="categoriesOverview">
+      <h2 class="section-title handwritten">Nuestras especialidades</h2>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+
+    <h2 class="section-title handwritten">
+      <span id="productsHeading">Toda la carta</span>
+      <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--ink-muted);" id="productsCounter"></span>
+    </h2>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <button class="floating-cart hidden" id="floatingCartBtn" onclick="openCartModal()">
+    🧺 Ver cesta (<span id="cartCount">0</span>) · <span id="cartTotal">0,00 €</span>
+  </button>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- MODAL DETALLE PRODUCTO -->
+  <div class="modal-backdrop" id="productModal" onclick="if(event.target===this) closeModal('productModal')">
+    <div class="modal-card" id="productModalBody"></div>
+  </div>
+
+  <!-- MODAL CESTA Y ENVÍO WHATSAPP -->
+  <div class="modal-backdrop" id="cartModal" onclick="if(event.target===this) closeModal('cartModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title handwritten">Tu cesta de encargo</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsContainer"></div>
+      <div class="form-group" style="margin-top:12px;">
+        <label for="orderNotes">Notas para Kika (día de recogida, dudas o detalles)</label>
+        <input type="text" id="orderNotes" class="form-control" placeholder="Ej. Para recoger el viernes por la tarde..." />
+      </div>
+      <div style="background:var(--bg-soft); padding:12px 14px; border-radius:18px; font-size:0.82rem; color:var(--ink-muted); margin-bottom:14px;">
+        <strong>Sin pago online:</strong> Al pulsar el botón guardaremos tu pedido en tu historial y abriremos WhatsApp para confirmar disponibilidad y acordar Bizum o efectivo.
+      </div>
+      <button class="btn-primary" style="width:100%; padding:14px;" id="sendWhatsappBtn" onclick="checkoutWhatsApp()">
+        💬 Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL CUENTA / LOGIN / HISTORIAL -->
+  <div class="modal-backdrop" id="accountModal" onclick="if(event.target===this) closeModal('accountModal')">
+    <div class="modal-card" id="accountModalBody"></div>
+  </div>
+
+  <!-- MODAL ADMINISTRACIÓN (SOLO cocinacasakika@gmail.com) -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
+    <div class="modal-card" style="max-width: 780px;">
+      <div class="modal-header">
+        <h3 class="modal-title handwritten">Panel de casaKIKA</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
+      </div>
+      <div class="tabs-bar">
+        <button class="tab-btn active" onclick="switchAdminTab('productos', this)">🍲 Productos</button>
+        <button class="tab-btn" onclick="switchAdminTab('categorias', this)">🏷️ Categorías y fondos</button>
+        <button class="tab-btn" onclick="switchAdminTab('pedidos', this)">📋 Pedidos</button>
+        <button class="tab-btn" onclick="switchAdminTab('ajustes', this)">⚙️ Ajustes y Respaldo</button>
+      </div>
+      <div id="adminTabContent"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider,
+      signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    // CONFIGURACIÓN REAL DE FIREBASE Y CLOUDINARY PARA casaKIKA
+    const firebaseConfig = {
+      apiKey: "AIzaSyCYXB2XXG0a3v_hQIx1eduQX42Zzen_LOs",
+      authDomain: "casakika-fb4fb.firebaseapp.com",
+      projectId: "casakika-fb4fb",
+      storageBucket: "casakika-fb4fb.firebasestorage.app",
+      messagingSenderId: "840738035709",
+      appId: "1:840738035709:web:b1eb31db8fdfd6618aab94",
+      measurementId: "G-DX1LJHPEXV"
+    };
+
+    const CLOUDINARY_CLOUD = "malxakro";
+    const CLOUDINARY_PRESET = "casakika_fotos";
+    const ADMIN_EMAIL = "cocinacasakika@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // 26 CATEGORÍAS UNIFICADAS CON ICONOS VECTORIALES (Incluye empanadas y baguette)
+    const DEFAULT_CATEGORIES = [
+      { key: "mermeladas", name: "Mermeladas", icon: "jar", order: 1, bgUrl: "" },
+      { key: "galletas", name: "Galletas", icon: "cookie", order: 2, bgUrl: "" },
+      { key: "empanadas", name: "Empanadas", icon: "empanada", order: 3, bgUrl: "" },
+      { key: "mojos", name: "Mojos y Salsas", icon: "mortar", order: 4, bgUrl: "" },
+      { key: "encurtidos", name: "Encurtidos", icon: "pickle", order: 5, bgUrl: "" },
+      { key: "panes", name: "Panes y Baguettes", icon: "baguette", order: 6, bgUrl: "" },
+      { key: "guisos", name: "Guisos Caseros", icon: "pot", order: 7, bgUrl: "" },
+      { key: "bizcochos", name: "Bizcochos", icon: "cake", order: 8, bgUrl: "" },
+      { key: "tartas", name: "Tartas", icon: "pie", order: 9, bgUrl: "" },
+      { key: "postres", name: "Postres de Cuchara", icon: "cup", order: 10, bgUrl: "" },
+      { key: "conservas", name: "Conservas", icon: "can", order: 11, bgUrl: "" },
+      { key: "pates", name: "Patés y Untables", icon: "bowl", order: 12, bgUrl: "" },
+      { key: "tortillas", name: "Tortillas", icon: "pan", order: 13, bgUrl: "" },
+      { key: "arroces", name: "Arroces", icon: "rice", order: 14, bgUrl: "" },
+      { key: "pastas", name: "Pastas y Lasañas", icon: "pasta", order: 15, bgUrl: "" },
+      { key: "cremas", name: "Cremas y Sopas", icon: "soup", order: 16, bgUrl: "" },
+      { key: "ensaladas", name: "Ensaladas", icon: "leaf", order: 17, bgUrl: "" },
+      { key: "carnes", name: "Carnes", icon: "meat", order: 18, bgUrl: "" },
+      { key: "pescados", name: "Pescados", icon: "fish", order: 19, bgUrl: "" },
+      { key: "verduras", name: "Verduras Rellenas", icon: "veggie", order: 20, bgUrl: "" },
+      { key: "desayunos", name: "Desayunos", icon: "coffee", order: 21, bgUrl: "" },
+      { key: "salados", name: "Bocados Salados", icon: "pretzel", order: 22, bgUrl: "" },
+      { key: "sin_azucar", name: "Sin Azúcar", icon: "heart", order: 23, bgUrl: "" },
+      { key: "temporada", name: "De Temporada", icon: "star", order: 24, bgUrl: "" },
+      { key: "lotes", name: "Cestas y Lotes", icon: "basket", order: 25, bgUrl: "" },
+      { key: "bebidas", name: "Bebidas Caseros", icon: "bottle", order: 26, bgUrl: "" }
+    ];
+
+    const ALLERGENS_EU = [
+      "Gluten", "Crustáceos", "Huevos", "Pescado", "Cacahuetes", "Soja",
+      "Lácteos", "Frutos de cáscara", "Apio", "Mostaza", "Sésamo",
+      "Sulfitos", "Altramuces", "Moluscos"
+    ];
+
+    function getIconSvg(type) {
+      const icons = {
+        jar: `<svg viewBox="0 0 24 24"><path d="M8 3h8M7 6h10a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a2 2 0 0 1 2-2Z"/><path d="M5 11h14"/></svg>`,
+        cookie: `<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><circle cx="8.5" cy="10.5" r="1"/><circle cx="11" cy="15.5" r="1"/><circle cx="15.5" cy="13.5" r="1"/></svg>`,
+        empanada: `<svg viewBox="0 0 24 24"><path d="M3 15c0-5 4-9 9-9s9 4 9 9c-4 2-14 2-18 0Z"/><path d="M6 12c2-1 10-1 12 0"/></svg>`,
+        mortar: `<svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M9 19h6"/><path d="m15 11 4-6"/></svg>`,
+        pickle: `<svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="4"/><path d="M10 9v6M14 9v6"/></svg>`,
+        baguette: `<svg viewBox="0 0 24 24"><path d="M4.5 19.5c-1.5-1.5-1.5-4 0-5.5l9.5-9.5c1.5-1.5 4-1.5 5.5 0s1.5 4 0 5.5L10 19.5c-1.5 1.5-4 1.5-5.5 0Z"/><path d="m9 11 2 2M12 8l2 2M15 5l2 2"/></svg>`,
+        pot: `<svg viewBox="0 0 24 24"><path d="M5 10h14v7a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-7Z"/><path d="M3 10h18M9 6h6"/></svg>`,
+        cake: `<svg viewBox="0 0 24 24"><path d="M4 13h16v6H4z"/><path d="M4 13c2-2 4 0 6-2s4 0 6-2 4 0 4 2"/><path d="M12 5v3"/></svg>`,
+        pie: `<svg viewBox="0 0 24 24"><path d="M3 14h18l-2 5H5l-2-5Z"/><path d="M4 14c2-4 14-4 16 0"/></svg>`,
+        cup: `<svg viewBox="0 0 24 24"><path d="M6 10h12l-1.5 8h-9L6 10Z"/><path d="M8 10c0-3 8-3 8 0"/></svg>`,
+        can: `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/></svg>`,
+        bowl: `<svg viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M8 19h8"/></svg>`,
+        pan: `<svg viewBox="0 0 24 24"><circle cx="10" cy="12" r="6"/><path d="m15 15 6 4"/></svg>`,
+        rice: `<svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M6 13c1-4 11-4 12 0"/></svg>`,
+        pasta: `<svg viewBox="0 0 24 24"><path d="M4 14h16a8 8 0 0 1-16 0Z"/><path d="M7 6v8M11 5v9M15 6v8"/></svg>`,
+        soup: `<svg viewBox="0 0 24 24"><path d="M4 13h16a8 8 0 0 1-16 0Z"/><path d="M9 6c0 1.5 1 1.5 1 3M14 6c0 1.5 1 1.5 1 3"/></svg>`,
+        leaf: `<svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+        meat: `<svg viewBox="0 0 24 24"><path d="M14 4a6 6 0 0 1 4.2 10.2l-5.5 5.5a4 4 0 0 1-5.7-5.7l5.5-5.5A6 6 0 0 1 14 4Z"/></svg>`,
+        fish: `<svg viewBox="0 0 24 24"><path d="M2 12s4-5 10-5 8 5 8 5-2 5-8 5-10-5-10-5Z"/><path d="m20 12 2-3v6l-2-3Z"/></svg>`,
+        veggie: `<svg viewBox="0 0 24 24"><path d="M12 4c4 0 7 3 7 8s-3 8-7 8-7-3-7-8 3-8 7-8Z"/><path d="M12 2v3"/></svg>`,
+        coffee: `<svg viewBox="0 0 24 24"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/></svg>`,
+        pretzel: `<svg viewBox="0 0 24 24"><path d="M8 14a4 4 0 1 1 4-4 4 4 0 1 1 4 4l-8 5m8 0-8-5"/></svg>`,
+        heart: `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9Z"/></svg>`,
+        star: `<svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>`,
+        basket: `<svg viewBox="0 0 24 24"><path d="M4 11h16l-1.5 8h-13L4 11Z"/><path d="m8 11 4-6 4 6"/></svg>`,
+        bottle: `<svg viewBox="0 0 24 24"><path d="M10 3h4v4l2 3v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9l2-3V3Z"/></svg>`
+      };
+      return icons[type] || icons.pot;
+    }
+
+    // ESTADO DE LA APLICACIÓN
+    let state = {
+      settings: {
+        nombre_tienda: "casaKIKA",
+        correo_admin: ADMIN_EMAIL,
+        whatsapp_admin: "34600000000",
+        instagram_url: "https://www.instagram.com/cocinacasakika/",
+        aviso_superior: "Pedidos por encargo · Elaboración artesanal · Consulta disponibilidad por WhatsApp",
+        mensaje_bienvenida: "Cocina casera hecha sin prisas, con ingredientes claros, alérgenos visibles y trato directo."
+      },
+      categories: [...DEFAULT_CATEGORIES],
+      products: [],
+      cart: JSON.parse(localStorage.getItem("casakika_cart") || "[]"),
+      favorites: JSON.parse(localStorage.getItem("casakika_favs") || "[]"),
+      selectedCategory: "all",
+      selectedDiets: [],
+      onlyFavorites: false,
+      user: null,
+      isAdmin: false,
+      pendingCheckout: false
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function formatPrice(num) {
+      return Number(num || 0).toFixed(2).replace(".", ",") + " €";
+    }
+
+    // CARGA INICIAL DESDE FIRESTORE
+    async function loadStoreData() {
+      try {
+        const settingsSnap = await getDoc(doc(db, "ajustes", "general"));
+        if (settingsSnap.exists()) {
+          state.settings = { ...state.settings, ...settingsSnap.data() };
+        }
+        applySettingsToUI();
+
+        const catSnap = await getDocs(collection(db, "categorias"));
+        if (!catSnap.empty) {
+          const loadedCats = [];
+          catSnap.forEach(d => loadedCats.push({ id: d.id, ...d.data() }));
+          loadedCats.sort((a, b) => (a.order || 99) - (b.order || 99));
+          state.categories = loadedCats;
+        }
+
+        const prodSnap = await getDocs(collection(db, "productos"));
+        const loadedProds = [];
+        prodSnap.forEach(d => loadedProds.push({ id: d.id, ...d.data() }));
+        state.products = loadedProds;
+
+        renderCategories();
+        renderProducts();
+        updateCartUI();
+      } catch (err) {
+        console.error("Error cargando datos:", err);
+        renderCategories();
+        renderProducts();
+      }
+    }
+
+    function applySettingsToUI() {
+      document.getElementById("brandTitle").textContent = state.settings.nombre_tienda || "casaKIKA";
+      document.getElementById("topBanner").textContent = state.settings.aviso_superior;
+      document.getElementById("welcomeMsg").textContent = state.settings.mensaje_bienvenida;
+      const insta = document.getElementById("instaLink");
+      if (state.settings.instagram_url) {
+        insta.href = state.settings.instagram_url;
+        insta.style.display = "inline-flex";
+      } else {
+        insta.style.display = "none";
+      }
+    }
+
+    // RENDER CATEGORÍAS (TIRA FIJA + VITRINA VISUAL)
+    function renderCategories() {
+      const strip = document.getElementById("catStrip");
+      const grid = document.getElementById("catGrid");
+
+      let stripHtml = `<button class="cat-chip ${state.selectedCategory === 'all' ? 'active' : ''}" onclick="selectCategory('all')">✨ Todas</button>`;
+      state.categories.forEach(cat => {
+        stripHtml += `
+          <button class="cat-chip ${state.selectedCategory === cat.key ? 'active' : ''}" onclick="selectCategory('${cat.key}')">
+            ${getIconSvg(cat.icon)}
+            <span>${cat.name}</span>
+          </button>`;
+      });
+      strip.innerHTML = stripHtml;
+
+      let gridHtml = "";
+      state.categories.forEach(cat => {
+        const count = state.products.filter(p => p.category === cat.key).length;
+        const bgStyle = cat.bgUrl ? `background-image: url('${cat.bgUrl}');` : "";
+        gridHtml += `
+          <div class="cat-card" style="${bgStyle}" onclick="selectCategory('${cat.key}', true)">
+            <div class="cat-card-inner">
+              ${getIconSvg(cat.icon)}
+              <div class="cat-card-name">${cat.name}</div>
+              <div class="cat-card-count">${count} ${count === 1 ? 'elaboración' : 'elaboraciones'}</div>
+            </div>
+          </div>`;
+      });
+      grid.innerHTML = gridHtml;
+    }
+
+    window.selectCategory = function(key, scrollToProducts = false) {
+      state.selectedCategory = key;
+      renderCategories();
+      renderProducts();
+      if (scrollToProducts) {
+        document.getElementById("productsHeading").scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    window.resetFilters = function() {
+      state.selectedCategory = "all";
+      state.selectedDiets = [];
+      state.onlyFavorites = false;
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".diet-pill").forEach(b => b.classList.remove("active"));
+      renderCategories();
+      renderProducts();
+    };
+
+    window.toggleDiet = function(diet, btn) {
+      if (state.selectedDiets.includes(diet)) {
+        state.selectedDiets = state.selectedDiets.filter(d => d !== diet);
+        btn.classList.remove("active");
+      } else {
+        state.selectedDiets.push(diet);
+        btn.classList.add("active");
+      }
+      renderProducts();
+    };
+
+    window.toggleFavFilter = function() {
+      state.onlyFavorites = !state.onlyFavorites;
+      document.getElementById("favFilterBtn").style.background = state.onlyFavorites ? "var(--bg-pill)" : "var(--bg-card)";
+      renderProducts();
+    };
+
+    window.toggleFavorite = async function(prodId, e) {
+      if (e) e.stopPropagation();
+      if (state.favorites.includes(prodId)) {
+        state.favorites = state.favorites.filter(id => id !== prodId);
+      } else {
+        state.favorites.push(prodId);
+      }
+      localStorage.setItem("casakika_favs", JSON.stringify(state.favorites));
+      document.getElementById("favCountBadge").textContent = state.favorites.length;
+      renderProducts();
+
+      if (state.user) {
+        try {
+          await setDoc(doc(db, "usuarios", state.user.uid), { favoritos: state.favorites }, { merge: true });
+        } catch (err) { console.warn(err); }
+      }
+    };
+
+    // RENDER PRODUCTOS
+    window.renderProducts = function() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const catObj = state.categories.find(c => c.key === state.selectedCategory);
+      document.getElementById("productsHeading").textContent = catObj ? catObj.name : "Toda la carta";
+      document.getElementById("categoriesOverview").style.display = (state.selectedCategory === "all" && !q && !state.onlyFavorites && state.selectedDiets.length === 0) ? "block" : "none";
+
+      const filtered = state.products.filter(p => {
+        if (state.selectedCategory !== "all" && p.category !== state.selectedCategory) return false;
+        if (state.onlyFavorites && !state.favorites.includes(p.id)) return false;
+        if (state.selectedDiets.length > 0) {
+          const pDiets = p.dietary || [];
+          if (!state.selectedDiets.every(d => pDiets.includes(d))) return false;
+        }
+        if (q) {
+          const haystack = `${p.name} ${p.description || ""} ${p.category || ""}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("productsCounter").textContent = `${filtered.length} disponibles`;
+      document.getElementById("favCountBadge").textContent = state.favorites.length;
+
+      const grid = document.getElementById("productsGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
+          <p style="font-weight:700; color:var(--ink); margin-bottom:6px;">Aún no hay platos visibles con este filtro</p>
+          <p style="font-size:0.85rem;">Prueba a limpiar los filtros o, si eres Kika, entra con <strong>cocinacasakika@gmail.com</strong> para añadir elaboraciones.</p>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isFav = state.favorites.includes(p.id);
+        const catName = (state.categories.find(c => c.key === p.category) || {}).name || p.category;
+        const diets = (p.dietary || []).map(d => {
+          if (d === "vegano") return `<span class="tag-badge">🌱 Vegano</span>`;
+          if (d === "sin_gluten") return `<span class="tag-badge">🌾🚫 Sin gluten</span>`;
+          if (d === "sin_lactosa") return `<span class="tag-badge">🥛🚫 Sin lactosa</span>`;
+          return "";
+        }).join("");
+        const allergens = (p.allergens && p.allergens.length > 0)
+          ? `<div class="allergen-line">⚠️ Alérgenos: ${p.allergens.join(", ")}</div>`
+          : "";
+
+        return `
+          <article class="prod-card">
+            <div class="prod-img-wrap" onclick="openProductDetail('${p.id}')">
+              ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy">` : `<div class="prod-placeholder">🍲<span>Foto artesanal</span></div>`}
+              ${p.available === false ? `<span class="badge-soldout">Agotado temporalmente</span>` : ""}
+              <button class="fav-btn" onclick="toggleFavorite('${p.id}', event)" title="Guardar favorito">${isFav ? "❤️" : "🤍"}</button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-meta-top"><span>${catName}</span></div>
+              <h3 class="prod-title" onclick="openProductDetail('${p.id}')">${p.name}</h3>
+              <p class="prod-desc">${p.description || ""}</p>
+              ${diets ? `<div class="tags-row">${diets}</div>` : ""}
+              ${allergens}
+              <div class="prod-footer">
+                <div>
+                  <span class="prod-price">${formatPrice(p.price)}</span>
+                  <span class="prod-format">${p.format || "Unidad / Ración"}</span>
+                </div>
+                <button class="btn-primary" ${p.available === false ? "disabled" : ""} onclick="addToCart('${p.id}')">
+                  + Añadir
+                </button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    };
+
+    window.openProductDetail = function(prodId) {
+      const p = state.products.find(x => x.id === prodId);
+      if (!p) return;
+      const body = document.getElementById("productModalBody");
+      body.innerHTML = `
+        <div class="modal-header">
+          <h3 class="modal-title handwritten">${p.name}</h3>
+          <button class="close-btn" onclick="closeModal('productModal')">✕</button>
+        </div>
+        ${p.photo ? `<img src="${p.photo}" style="width:100%; max-height:260px; object-fit:cover; border-radius:20px; margin-bottom:12px;">` : ""}
+        <p style="font-size:0.92rem; margin-bottom:12px;">${p.description || "Elaboración artesanal preparada bajo encargo."}</p>
+        <p style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:8px;"><strong>Formato:</strong> ${p.format || "Ración estándar"}</p>
+        <p style="font-size:0.84rem; color:#8A4B38; margin-bottom:16px;"><strong>Alérgenos declarados:</strong> ${(p.allergens && p.allergens.length) ? p.allergens.join(", ") : "Ninguno declarado"}</p>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <span style="font-size:1.3rem; font-weight:700;">${formatPrice(p.price)}</span>
+          <button class="btn-primary" ${p.available === false ? "disabled" : ""} onclick="addToCart('${p.id}'); closeModal('productModal');">
+            + Añadir a la cesta
+          </button>
+        </div>`;
+      openModal("productModal");
+    };
+
+    // CESTA Y WHATSAPP
+    window.addToCart = function(prodId) {
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod || prod.available === false) return;
+      const existing = state.cart.find(item => item.id === prodId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), format: prod.format || "", qty: 1 });
+      }
+      saveCart();
+      showToast(`Añadido: ${prod.name}`);
+    };
+
+    function saveCart() {
+      localStorage.setItem("casakika_cart", JSON.stringify(state.cart));
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = state.cart.reduce((acc, i) => acc + i.qty, 0);
+      const totalEur = state.cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      const btn = document.getElementById("floatingCartBtn");
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartTotal").textContent = formatPrice(totalEur);
+      if (totalQty > 0) btn.classList.remove("hidden");
+      else btn.classList.add("hidden");
+    }
+
+    window.openCartModal = function() {
+      const container = document.getElementById("cartItemsContainer");
+      if (state.cart.length === 0) {
+        container.innerHTML = `<div class="empty-state">Tu cesta está vacía.</div>`;
+      } else {
+        const totalEur = state.cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700; font-size:0.92rem;">${item.name}</div>
+              <div style="font-size:0.78rem; color:var(--ink-muted);">${formatPrice(item.price)} · ${item.format}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+              <strong>${item.qty}</strong>
+              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>`).join("") + `
+          <div style="text-align:right; font-size:1.1rem; font-weight:700; margin-top:10px;">
+            Total estimado: ${formatPrice(totalEur)}
+          </div>`;
+      }
+      openModal("cartModal");
+    };
+
+    window.changeQty = function(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveCart();
+      openCartModal();
+    };
+
+    window.checkoutWhatsApp = async function() {
+      if (state.cart.length === 0) return;
+      if (!state.user) {
+        state.pendingCheckout = true;
+        closeModal("cartModal");
+        showToast("Identifícate un momento para registrar tu pedido");
+        openAccountModal();
+        return;
+      }
+
+      const btn = document.getElementById("sendWhatsappBtn");
+      btn.disabled = true;
+      btn.textContent = "Registrando pedido...";
+
+      const totalEur = state.cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      const notes = (document.getElementById("orderNotes").value || "").trim();
+      const shortUserId = state.user.uid.slice(0, 8).toUpperCase();
+      const clientName = state.user.displayName || state.user.email.split("@")[0];
+
+      try {
+        await addDoc(collection(db, "pedidos"), {
+          usuarioId: state.user.uid,
+          usuarioCodigo: shortUserId,
+          clienteNombre: clientName,
+          clienteEmail: state.user.email,
+          items: state.cart,
+          totalEstimado: totalEur,
+          notas: notes,
+          estado: "Enviado por WhatsApp",
+          fecha: new Date().toISOString()
+        });
+      } catch (err) {
+        console.error("Error guardando pedido:", err);
+      }
+
+      // FORMATO EXACTO SOLICITADO: Primera línea ID de usuario, luego "hola, soy ..."
+      const lines = state.cart.map(i => `• ${i.qty}x ${i.name} (${formatPrice(i.price * i.qty)})`).join("\n");
+      const msg = `${shortUserId}\nhola, soy ${clientName}. Me gustaría encargar en casaKIKA:\n\n${lines}\n\nTotal estimado: ${formatPrice(totalEur)}${notes ? `\nNotas: ${notes}` : ""}\n\n¿Me confirmas disponibilidad? ¡Gracias!`;
+
+      const phone = (state.settings.whatsapp_admin || "34600000000").replace(/\D/g, "");
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+
+      state.cart = [];
+      saveCart();
+      closeModal("cartModal");
+      btn.disabled = false;
+      btn.textContent = "💬 Enviar pedido por WhatsApp";
+      window.open(waUrl, "_blank");
+    };
+
+    // AUTENTICACIÓN Y CUENTA DE USUARIO
+    onAuthStateChanged(auth, async (user) => {
+      state.user = user;
+      state.isAdmin = Boolean(user && user.email === ADMIN_EMAIL);
+
+      document.getElementById("accountBtnLabel").textContent = user ? (user.displayName || user.email.split("@")[0]) : "Entrar";
+      document.getElementById("adminBtn").style.display = state.isAdmin ? "inline-flex" : "none";
+
+      if (user) {
+        try {
+          const uRef = doc(db, "usuarios", user.uid);
+          const uSnap = await getDoc(uRef);
+          if (uSnap.exists() && Array.isArray(uSnap.data().favoritos)) {
+            state.favorites = Array.from(new Set([...state.favorites, ...uSnap.data().favoritos]));
+            localStorage.setItem("casakika_favs", JSON.stringify(state.favorites));
+          }
+          await setDoc(uRef, {
+            email: user.email,
+            nombre: user.displayName || user.email.split("@")[0],
+            favoritos: state.favorites
+          }, { merge: true });
+        } catch (err) { console.warn(err); }
+
+        renderProducts();
+        if (state.pendingCheckout) {
+          state.pendingCheckout = false;
+          openCartModal();
+        }
+      }
+    });
+
+    window.openAccountModal = async function() {
+      const body = document.getElementById("accountModalBody");
+      if (!state.user) {
+        body.innerHTML = `
+          <div class="modal-header">
+            <h3 class="modal-title handwritten">Tu cuenta en casaKIKA</h3>
+            <button class="close-btn" onclick="closeModal('accountModal')">✕</button>
+          </div>
+          <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">
+            Inicia sesión para enviar tu pedido por WhatsApp, guardar favoritos y consultar tu historial.
+          </p>
+          <button class="btn-secondary" style="width:100%; padding:12px; margin-bottom:14px; font-weight:700;" onclick="loginGoogle()">
+            🔵 Continuar con Google
+          </button>
+          <div class="form-group">
+            <label>Nombre (si creas cuenta nueva)</label>
+            <input type="text" id="authName" class="form-control" placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="authEmail" class="form-control" placeholder="tu@correo.com" />
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="authPass" class="form-control" placeholder="Mínimo 6 caracteres" />
+          </div>
+          <div style="display:flex; gap:8px; margin-top:14px;">
+            <button class="btn-primary" style="flex:1;" onclick="loginEmail()">Entrar</button>
+            <button class="btn-secondary" style="flex:1;" onclick="registerEmail()">Crear cuenta</button>
+          </div>`;
+        openModal("accountModal");
+        return;
+      }
+
+      // Usuario conectado: mostrar perfil e historial
+      let ordersHtml = `<p style="font-size:0.84rem; color:var(--ink-muted);">Cargando tus pedidos...</p>`;
+      body.innerHTML = `
+        <div class="modal-header">
+          <h3 class="modal-title handwritten">Hola, ${state.user.displayName || state.user.email}</h3>
+          <button class="close-btn" onclick="closeModal('accountModal')">✕</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:14px;">
+          Tu ID de cliente: <strong>${state.user.uid.slice(0, 8).toUpperCase()}</strong> · ${state.user.email}
+        </p>
+        <h4 style="font-size:0.95rem; margin-bottom:8px;">Historial de pedidos</h4>
+        <div id="userOrdersList">${ordersHtml}</div>
+        <button class="btn-secondary" style="width:100%; margin-top:16px;" onclick="logoutUser()">Cerrar sesión</button>`;
+      openModal("accountModal");
+
+      try {
+        const q = query(collection(db, "pedidos"), where("usuarioId", "==", state.user.uid));
+        const snap = await getDocs(q);
+        const list = [];
+        snap.forEach(d => list.push(d.data()));
+        list.sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+        const listEl = document.getElementById("userOrdersList");
+        if (list.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">Aún no has realizado ningún encargo.</div>`;
+        } else {
+          listEl.innerHTML = list.map(o => `
+            <div class="cart-item" style="flex-direction:column; align-items:flex-start;">
+              <div style="display:flex; justify-content:space-between; width:100%; font-size:0.8rem; color:var(--ink-muted);">
+                <span>${new Date(o.fecha).toLocaleDateString("es-ES")}</span>
+                <strong>${formatPrice(o.totalEstimado)}</strong>
+              </div>
+              <div style="font-size:0.84rem; margin-top:4px;">
+                ${(o.items || []).map(i => `${i.qty}x ${i.name}`).join(", ")}
+              </div>
+            </div>`).join("");
+        }
+      } catch (err) {
+        document.getElementById("userOrdersList").innerHTML = `<p style="font-size:0.82rem;">No se pudo cargar el historial.</p>`;
+      }
+    };
+
+    window.loginGoogle = async function() {
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        closeModal("accountModal");
+        showToast("Sesión iniciada");
+      } catch (err) {
+        alert("Error al entrar con Google: " + err.message);
+      }
+    };
+
+    window.loginEmail = async function() {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        closeModal("accountModal");
+        showToast("¡Bienvenido/a!");
+      } catch (err) {
+        alert("No se pudo entrar: " + err.message);
+      }
+    };
+
+    window.registerEmail = async function() {
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        if (name) await updateProfile(cred.user, { displayName: name });
+        closeModal("accountModal");
+        showToast("Cuenta creada");
+      } catch (err) {
+        alert("Error al crear cuenta: " + err.message);
+      }
+    };
+
+    window.logoutUser = async function() {
+      await signOut(auth);
+      closeModal("accountModal");
+      showToast("Sesión cerrada");
+    };
+
+    // COMPRESIÓN AUTOMÁTICA + SUBIDA A CLOUDINARY
+    async function compressAndUploadImage(file) {
+      const compressedBlob = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const MAX_W = 1100;
+            let w = img.width, h = img.height;
+            if (w > MAX_W) { h = Math.round(h * (MAX_W / w)); w = MAX_W; }
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.82);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const formData = new FormData();
+      formData.append("file", compressedBlob, "casakika.jpg");
+      formData.append("upload_preset", CLOUDINARY_PRESET);
+
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json();
+      if (!data.secure_url) throw new Error(data.error?.message || "Error subiendo imagen");
+      return data.secure_url;
+    }
+
+    // PANEL DE ADMINISTRACIÓN
+    window.openAdminModal = function() {
+      if (!state.isAdmin) return;
+      openModal("adminModal");
+      renderAdminProducts();
+    };
+
+    window.switchAdminTab = function(tab, btn) {
+      document.querySelectorAll("#adminModal .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (tab === "productos") renderAdminProducts();
+      if (tab === "categorias") renderAdminCategories();
+      if (tab === "pedidos") renderAdminOrders();
+      if (tab === "ajustes") renderAdminSettings();
+    };
+
+    function renderAdminProducts(editProd = null) {
+      const container = document.getElementById("adminTabContent");
+      const catOptions = state.categories.map(c =>
+        `<option value="${c.key}" ${editProd && editProd.category === c.key ? "selected" : ""}>${c.name}</option>`
+      ).join("");
+
+      const allergenChecks = ALLERGENS_EU.map(al => {
+        const checked = editProd && (editProd.allergens || []).includes(al) ? "checked" : "";
+        return `<label class="check-pill"><input type="checkbox" name="prodAllergen" value="${al}" ${checked}> ${al}</label>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:20px; padding:14px; margin-bottom:16px;">
+          <h4 style="margin-bottom:10px;">${editProd ? "Editar elaboración" : "Nueva elaboración"}</h4>
+          <input type="hidden" id="editProdId" value="${editProd ? editProd.id : ""}">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre del plato / producto</label>
+              <input type="text" id="prodName" class="form-control" value="${editProd ? editProd.name : ""}" placeholder="Ej. Croquetas de jamón ibérico" />
+            </div>
+            <div class="form-group">
+              <label>Categoría</label>
+              <select id="prodCat" class="form-control">${catOptions}</select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Precio (€)</label>
+              <input type="number" step="0.01" id="prodPrice" class="form-control" value="${editProd ? editProd.price : ""}" placeholder="8.50" />
+            </div>
+            <div class="form-group">
+              <label>Formato / Ración</label>
+              <input type="text" id="prodFormat" class="form-control" value="${editProd ? (editProd.format || "") : ""}" placeholder="Ej. Bandeja 12 uds / Tarro 250g" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Descripción corta e ingredientes</label>
+            <textarea id="prodDesc" class="form-control" rows="2">${editProd ? (editProd.description || "") : ""}</textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Foto (se comprime sola al subir)</label>
+              <input type="file" id="prodPhotoFile" accept="image/*" class="form-control" />
+              <input type="hidden" id="prodPhotoUrl" value="${editProd ? (editProd.photo || "") : ""}">
+            </div>
+            <div class="form-group">
+              <label>Disponibilidad</label>
+              <select id="prodAvail" class="form-control">
+                <option value="true" ${!editProd || editProd.available !== false ? "selected" : ""}>✅ Disponible</option>
+                <option value="false" ${editProd && editProd.available === false ? "selected" : ""}>⛔ Agotado</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Etiquetas dietéticas</label>
+            <div class="check-grid">
+              <label class="check-pill"><input type="checkbox" name="prodDiet" value="vegano" ${editProd && (editProd.dietary||[]).includes("vegano") ? "checked" : ""}> 🌱 Vegano</label>
+              <label class="check-pill"><input type="checkbox" name="prodDiet" value="sin_gluten" ${editProd && (editProd.dietary||[]).includes("sin_gluten") ? "checked" : ""}> 🌾🚫 Sin gluten</label>
+              <label class="check-pill"><input type="checkbox" name="prodDiet" value="sin_lactosa" ${editProd && (editProd.dietary||[]).includes("sin_lactosa") ? "checked" : ""}> 🥛🚫 Sin lactosa</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Alérgenos presentes (UE)</label>
+            <div class="check-grid">${allergenChecks}</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary" id="saveProdBtn" onclick="saveProductAdmin()">💾 Guardar producto</button>
+            ${editProd ? `<button class="btn-secondary" onclick="renderAdminProducts()">Cancelar edición</button>` : ""}
+          </div>
+        </div>
+
+        <h4 style="margin-bottom:8px;">Listado actual (${state.products.length})</h4>
+        <div>
+          ${state.products.map(p => `
+            <div class="cart-item">
+              <div>
+                <strong>${p.name}</strong> · ${formatPrice(p.price)}
+                <div style="font-size:0.76rem; color:var(--ink-muted);">${p.available === false ? "⛔ Agotado" : "✅ Disponible"} · ${p.format || ""}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-secondary" onclick="toggleProdStock('${p.id}', ${p.available === false})">${p.available === false ? "Activar" : "Agotar"}</button>
+                <button class="btn-secondary" onclick="editProductById('${p.id}')">✏️</button>
+                <button class="btn-secondary" onclick="deleteProductById('${p.id}')">🗑️</button>
+              </div>
+            </div>`).join("")}
+        </div>`;
+    }
+
+    window.renderAdminProducts = renderAdminProducts;
+
+    window.saveProductAdmin = async function() {
+      const btn = document.getElementById("saveProdBtn");
+      const id = document.getElementById("editProdId").value;
+      const name = document.getElementById("prodName").value.trim();
+      const category = document.getElementById("prodCat").value;
+      const price = parseFloat(document.getElementById("prodPrice").value || "0");
+      const format = document.getElementById("prodFormat").value.trim();
+      const description = document.getElementById("prodDesc").value.trim();
+      const available = document.getElementById("prodAvail").value === "true";
+      const file = document.getElementById("prodPhotoFile").files[0];
+      let photo = document.getElementById("prodPhotoUrl").value;
+
+      if (!name) return alert("Ponle un nombre al producto.");
+
+      const dietary = Array.from(document.querySelectorAll('input[name="prodDiet"]:checked')).map(c => c.value);
+      const allergens = Array.from(document.querySelectorAll('input[name="prodAllergen"]:checked')).map(c => c.value);
+
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+
+      try {
+        if (file) {
+          photo = await compressAndUploadImage(file);
+        }
+        const payload = { name, category, price, format, description, available, photo, dietary, allergens };
+        if (id) {
+          await setDoc(doc(db, "productos", id), payload, { merge: true });
+        } else {
+          await addDoc(collection(db, "productos"), payload);
+        }
+        await loadStoreData();
+        renderAdminProducts();
+        showToast("Producto guardado");
+      } catch (err) {
+        alert("Error al guardar: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Guardar producto";
+      }
+    };
+
+    window.editProductById = function(id) {
+      const p = state.products.find(x => x.id === id);
+      if (p) renderAdminProducts(p);
+    };
+
+    window.toggleProdStock = async function(id, makeAvailable) {
+      await updateDoc(doc(db, "productos", id), { available: makeAvailable });
+      await loadStoreData();
+      renderAdminProducts();
+    };
+
+    window.deleteProductById = async function(id) {
+      if (!confirm("¿Eliminar este producto?")) return;
+      await deleteDoc(doc(db, "productos", id));
+      await loadStoreData();
+      renderAdminProducts();
+    };
+
+    // GESTIÓN DE CATEGORÍAS Y FONDOS
+    function renderAdminCategories() {
+      const container = document.getElementById("adminTabContent");
+      container.innerHTML = `
+        <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <p style="font-size:0.84rem; color:var(--ink-muted);">Sube una foto de fondo para cada categoría (se mostrará suavizada con velo crema).</p>
+          <button class="btn-secondary" onclick="seedCategoriesFirestore()">🔄 Inicializar 26 categorías en Firebase</button>
+        </div>
+        ${state.categories.map(c => `
+          <div class="cart-item" style="flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              ${getIconSvg(c.icon)}
+              <strong>${c.name}</strong>
+              <span style="font-size:0.75rem; color:var(--ink-muted);">${c.bgUrl ? "✅ Con foto" : "Sin fondo"}</span>
+            </div>
+            <div>
+              <input type="file" accept="image/*" style="font-size:0.78rem; max-width:210px;" onchange="uploadCategoryBg('${c.key}', this)" />
+            </div>
+          </div>`).join("")}`;
+    }
+
+    window.seedCategoriesFirestore = async function() {
+      for (const cat of DEFAULT_CATEGORIES) {
+        await setDoc(doc(db, "categorias", cat.key), cat, { merge: true });
+      }
+      await loadStoreData();
+      renderAdminCategories();
+      showToast("26 categorías guardadas en Firestore");
+    };
+
+    window.uploadCategoryBg = async function(catKey, input) {
+      const file = input.files[0];
+      if (!file) return;
+      showToast("Subiendo fondo...");
+      try {
+        const url = await compressAndUploadImage(file);
+        const cat = state.categories.find(c => c.key === catKey) || { key: catKey };
+        await setDoc(doc(db, "categorias", catKey), { ...cat, bgUrl: url }, { merge: true });
+        await loadStoreData();
+        renderAdminCategories();
+        showToast("Fondo actualizado");
+      } catch (err) {
+        alert("Error subiendo fondo: " + err.message);
+      }
+    };
+
+    // PEDIDOS RECIBIDOS (ADMIN)
+    async function renderAdminOrders() {
+      const container = document.getElementById("adminTabContent");
+      container.innerHTML = `<p>Cargando pedidos...</p>`;
+      const snap = await getDocs(collection(db, "pedidos"));
+      const orders = [];
+      snap.forEach(d => orders.push({ id: d.id, ...d.data() }));
+      orders.sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+
+      if (orders.length === 0) {
+        container.innerHTML = `<div class="empty-state">Aún no hay pedidos registrados.</div>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(o => `
+        <div class="cart-item" style="flex-direction:column; align-items:flex-start;">
+          <div style="display:flex; justify-content:space-between; width:100%;">
+            <strong>${o.usuarioCodigo || ""} · ${o.clienteNombre}</strong>
+            <strong>${formatPrice(o.totalEstimado)}</strong>
+          </div>
+          <div style="font-size:0.76rem; color:var(--ink-muted);">${new Date(o.fecha).toLocaleString("es-ES")} · ${o.clienteEmail}</div>
+          <div style="font-size:0.84rem; margin-top:6px;">
+            ${(o.items || []).map(i => `• ${i.qty}x ${i.name}`).join("<br>")}
+          </div>
+          ${o.notas ? `<div style="font-size:0.8rem; color:var(--accent-dark); margin-top:4px;">Notas: ${o.notas}</div>` : ""}
+        </div>`).join("");
+    }
+
+    // AJUSTES EDITABLES (WHATSAPP, INSTAGRAM, TEXTOS) + RESPALDO JSON
+    function renderAdminSettings() {
+      const s = state.settings;
+      const container = document.getElementById("adminTabContent");
+      container.innerHTML = `
+        <div class="form-group">
+          <label>Número de WhatsApp de pedidos (con prefijo 34, sin espacios ni +)</label>
+          <input type="text" id="setWhatsapp" class="form-control" value="${s.whatsapp_admin || ""}" placeholder="34600000000" />
+        </div>
+        <div class="form-group">
+          <label>Enlace de Instagram</label>
+          <input type="url" id="setInsta" class="form-control" value="${s.instagram_url || ""}" />
+        </div>
+        <div class="form-group">
+          <label>Aviso superior</label>
+          <input type="text" id="setBanner" class="form-control" value="${s.aviso_superior || ""}" />
+        </div>
+        <div class="form-group">
+          <label>Mensaje de bienvenida</label>
+          <textarea id="setWelcome" class="form-control" rows="2">${s.mensaje_bienvenida || ""}</textarea>
+        </div>
+        <button class="btn-primary" onclick="saveStoreSettings()">💾 Guardar ajustes</button>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;">
+        <h4 style="margin-bottom:8px;">Copia de seguridad local (JSON)</h4>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-secondary" onclick="exportBackupJson()">⬇️ Descargar catálogo JSON</button>
+        </div>`;
+    }
+
+    window.saveStoreSettings = async function() {
+      const newSettings = {
+        whatsapp_admin: document.getElementById("setWhatsapp").value.trim(),
+        instagram_url: document.getElementById("setInsta").value.trim(),
+        aviso_superior: document.getElementById("setBanner").value.trim(),
+        mensaje_bienvenida: document.getElementById("setWelcome").value.trim()
+      };
+      await setDoc(doc(db, "ajustes", "general"), newSettings, { merge: true });
+      state.settings = { ...state.settings, ...newSettings };
+      applySettingsToUI();
+      showToast("Ajustes actualizados al instante");
+    };
+
+    window.exportBackupJson = function() {
+      const backup = {
+        ajustes: state.settings,
+        categorias: state.categories,
+        productos: state.products
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `casakika_respaldo_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    };
+
+    window.openModal = function(id) { document.getElementById(id).classList.add("open"); };
+    window.closeModal = function(id) { document.getElementById(id).classList.remove("open"); };
+
+    loadStoreData();
+  </script>
+</body>
+</html>
