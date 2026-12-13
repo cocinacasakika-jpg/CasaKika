@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#FDFBF7" />
-  <title>casaKIKA · Cocina Artesanal</title>
+  <title>CasaKika · Cocina Artesanal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -41,17 +41,6 @@
       letter-spacing: 0.01em;
     }
 
-    /* Aviso superior */
-    .top-banner {
-      background: var(--bg-soft);
-      color: var(--ink-muted);
-      font-size: 0.78rem;
-      font-weight: 500;
-      text-align: center;
-      padding: 7px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
     /* Cabecera fija */
     .sticky-header {
       position: sticky;
@@ -65,7 +54,7 @@
     .header-main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 16px 6px;
+      padding: 12px 16px 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -82,7 +71,7 @@
     }
 
     .brand-title {
-      font-size: 2.15rem;
+      font-size: 2.2rem;
       font-weight: 700;
       line-height: 1;
       color: var(--ink);
@@ -124,11 +113,11 @@
       border-color: var(--ink);
     }
 
-    /* Barra horizontal fija de 26 categorías */
+    /* Barra horizontal fija de categorías activas */
     .cat-strip-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 6px 12px 10px;
+      padding: 4px 12px 10px;
     }
 
     .cat-strip {
@@ -171,37 +160,49 @@
       padding: 16px;
     }
 
-    /* Hero bienvenida */
+    /* Hero bienvenida + flujo + pedidos especiales */
     .hero-card {
       background: var(--bg-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-euler);
-      padding: 18px 20px;
+      padding: 20px;
       margin-bottom: 18px;
       display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .hero-text h1 {
-      font-size: 1.9rem;
+      font-size: 2rem;
       line-height: 1.05;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .hero-text p {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--ink-muted);
-      max-width: 620px;
+      max-width: 680px;
     }
 
-    .insta-link {
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .soft-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: var(--radius-pill);
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -209,6 +210,52 @@
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 600;
+      cursor: pointer;
+    }
+
+    .soft-link.special-wa {
+      background: var(--bg-card);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .flow-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .flow-num {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-pill);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .flow-step strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.85rem;
+      margin-bottom: 1px;
     }
 
     /* Buscador y filtros dietéticos */
@@ -705,7 +752,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 36px 16px;
+      padding: 36px 18px;
       background: var(--bg-card);
       border: 1px dashed var(--border);
       border-radius: var(--radius-euler);
@@ -715,14 +762,10 @@
 </head>
 <body>
 
-  <div class="top-banner" id="topBanner">
-    Pedidos por encargo · Elaboración artesanal · Consulta disponibilidad por WhatsApp
-  </div>
-
   <header class="sticky-header">
     <div class="header-main">
       <a class="brand" onclick="resetFilters()">
-        <span class="brand-title handwritten" id="brandTitle">casaKIKA</span>
+        <span class="brand-title handwritten" id="brandTitle">CasaKika</span>
         <span class="brand-sub">Cocina artesanal</span>
       </a>
       <div class="header-actions">
@@ -744,19 +787,50 @@
 
   <main class="container">
     <section class="hero-card">
-      <div class="hero-text">
-        <h1 class="handwritten" id="heroHeading">Hecho en casa, sin prisas</h1>
-        <p id="welcomeMsg">Cocina casera con ingredientes claros, alérgenos visibles y trato directo por WhatsApp.</p>
+      <div class="hero-top">
+        <div class="hero-text">
+          <h1 class="handwritten" id="heroHeading">CasaKika</h1>
+          <p id="welcomeMsg">Elige tus productos y la app generará un WhatsApp para Kika con tu pedido para que podáis comprobar disponibilidad y entrega. Si no encuentras el plato que buscas o necesitas algo a medida, escríbenos para realizar pedidos especiales.</p>
+        </div>
+        <div class="hero-links">
+          <button class="soft-link special-wa" onclick="openSpecialOrderWhatsApp()">
+            💬 Pedidos especiales por WhatsApp
+          </button>
+          <a class="soft-link" id="instaLink" href="https://www.instagram.com/cocinacasakika/" target="_blank" rel="noopener">
+            📸 Instagram
+          </a>
+        </div>
       </div>
-      <a class="insta-link" id="instaLink" href="https://www.instagram.com/cocinacasakika/" target="_blank" rel="noopener">
-        📸 Instagram
-      </a>
+
+      <div class="flow-steps">
+        <div class="flow-step">
+          <span class="flow-num">1</span>
+          <div>
+            <strong>Elige en la carta</strong>
+            Añade los platos o tarros que te apetezcan y revisa alérgenos.
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">2</span>
+          <div>
+            <strong>Prepara tu WhatsApp</strong>
+            La app genera el mensaje con tu pedido y el total estimado.
+          </div>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">3</span>
+          <div>
+            <strong>Confirma con Kika</strong>
+            Comprobad disponibilidad, entrega y pago (Bizum o efectivo).
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="controls-bar">
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="searchInput" placeholder="Buscar croquetas, mermelada, mojo, pan..." oninput="renderProducts()" />
+        <input type="search" id="searchInput" placeholder="Buscar empanadas, baguette, mermelada, mojo..." oninput="renderProducts()" />
       </div>
       <div class="diet-pills">
         <button class="diet-pill" data-diet="vegano" onclick="toggleDiet('vegano', this)">🌱 Vegano</button>
@@ -765,7 +839,7 @@
       </div>
     </section>
 
-    <div id="categoriesOverview">
+    <div id="categoriesOverview" style="display:none;">
       <h2 class="section-title handwritten">Nuestras especialidades</h2>
       <div class="cat-grid" id="catGrid"></div>
     </div>
@@ -797,11 +871,11 @@
       </div>
       <div id="cartItemsContainer"></div>
       <div class="form-group" style="margin-top:12px;">
-        <label for="orderNotes">Notas para Kika (día de recogida, dudas o detalles)</label>
+        <label for="orderNotes">Notas para Kika (día preferido, dudas o detalles)</label>
         <input type="text" id="orderNotes" class="form-control" placeholder="Ej. Para recoger el viernes por la tarde..." />
       </div>
       <div style="background:var(--bg-soft); padding:12px 14px; border-radius:18px; font-size:0.82rem; color:var(--ink-muted); margin-bottom:14px;">
-        <strong>Sin pago online:</strong> Al pulsar el botón guardaremos tu pedido en tu historial y abriremos WhatsApp para confirmar disponibilidad y acordar Bizum o efectivo.
+        <strong>Sin pago online:</strong> Al pulsar el botón guardaremos tu pedido en tu historial y abriremos WhatsApp para comprobar disponibilidad y acordar Bizum o efectivo.
       </div>
       <button class="btn-primary" style="width:100%; padding:14px;" id="sendWhatsappBtn" onclick="checkoutWhatsApp()">
         💬 Enviar pedido por WhatsApp
@@ -818,7 +892,7 @@
   <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeModal('adminModal')">
     <div class="modal-card" style="max-width: 780px;">
       <div class="modal-header">
-        <h3 class="modal-title handwritten">Panel de casaKIKA</h3>
+        <h3 class="modal-title handwritten">Panel de CasaKika</h3>
         <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
       </div>
       <div class="tabs-bar">
@@ -838,10 +912,9 @@
       signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signOut
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import {
-      getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, query, where
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-    // CONFIGURACIÓN REAL DE FIREBASE Y CLOUDINARY PARA casaKIKA
     const firebaseConfig = {
       apiKey: "AIzaSyCYXB2XXG0a3v_hQIx1eduQX42Zzen_LOs",
       authDomain: "casakika-fb4fb.firebaseapp.com",
@@ -860,7 +933,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // 26 CATEGORÍAS UNIFICADAS CON ICONOS VECTORIALES (Incluye empanadas y baguette)
+    // 26 CATEGORÍAS UNIFICADAS CON ICONOS VECTORIALES
     const DEFAULT_CATEGORIES = [
       { key: "mermeladas", name: "Mermeladas", icon: "jar", order: 1, bgUrl: "" },
       { key: "galletas", name: "Galletas", icon: "cookie", order: 2, bgUrl: "" },
@@ -928,15 +1001,15 @@
       return icons[type] || icons.pot;
     }
 
-    // ESTADO DE LA APLICACIÓN
+    const DEFAULT_WELCOME = "Elige tus productos y la app generará un WhatsApp para Kika con tu pedido para que podáis comprobar disponibilidad y entrega. Si no encuentras el plato que buscas o necesitas algo a medida, escríbenos para realizar pedidos especiales.";
+
     let state = {
       settings: {
-        nombre_tienda: "casaKIKA",
+        nombre_tienda: "CasaKika",
         correo_admin: ADMIN_EMAIL,
         whatsapp_admin: "34600000000",
         instagram_url: "https://www.instagram.com/cocinacasakika/",
-        aviso_superior: "Pedidos por encargo · Elaboración artesanal · Consulta disponibilidad por WhatsApp",
-        mensaje_bienvenida: "Cocina casera hecha sin prisas, con ingredientes claros, alérgenos visibles y trato directo."
+        mensaje_bienvenida: DEFAULT_WELCOME
       },
       categories: [...DEFAULT_CATEGORIES],
       products: [],
@@ -961,7 +1034,6 @@
       return Number(num || 0).toFixed(2).replace(".", ",") + " €";
     }
 
-    // CARGA INICIAL DESDE FIRESTORE
     async function loadStoreData() {
       try {
         const settingsSnap = await getDoc(doc(db, "ajustes", "general"));
@@ -994,9 +1066,11 @@
     }
 
     function applySettingsToUI() {
-      document.getElementById("brandTitle").textContent = state.settings.nombre_tienda || "casaKIKA";
-      document.getElementById("topBanner").textContent = state.settings.aviso_superior;
-      document.getElementById("welcomeMsg").textContent = state.settings.mensaje_bienvenida;
+      const storeName = state.settings.nombre_tienda || "CasaKika";
+      document.title = `${storeName} · Cocina Artesanal`;
+      document.getElementById("brandTitle").textContent = storeName;
+      document.getElementById("heroHeading").textContent = storeName;
+      document.getElementById("welcomeMsg").textContent = state.settings.mensaje_bienvenida || DEFAULT_WELCOME;
       const insta = document.getElementById("instaLink");
       if (state.settings.instagram_url) {
         insta.href = state.settings.instagram_url;
@@ -1006,13 +1080,28 @@
       }
     }
 
-    // RENDER CATEGORÍAS (TIRA FIJA + VITRINA VISUAL)
+    window.openSpecialOrderWhatsApp = function() {
+      const phone = (state.settings.whatsapp_admin || "34600000000").replace(/\D/g, "");
+      const msg = "Hola Kika, quería consultarte por un pedido especial en CasaKika. ¿Podemos verlo?";
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
+
+    // RENDER CATEGORÍAS (SOLO LAS QUE TIENEN PRODUCTOS ACTIVOS)
     function renderCategories() {
       const strip = document.getElementById("catStrip");
       const grid = document.getElementById("catGrid");
+      const overview = document.getElementById("categoriesOverview");
+
+      const activeCategories = state.categories.filter(cat =>
+        state.products.some(p => p.category === cat.key && p.available !== false)
+      );
+
+      if (state.selectedCategory !== "all" && !activeCategories.some(c => c.key === state.selectedCategory)) {
+        state.selectedCategory = "all";
+      }
 
       let stripHtml = `<button class="cat-chip ${state.selectedCategory === 'all' ? 'active' : ''}" onclick="selectCategory('all')">✨ Todas</button>`;
-      state.categories.forEach(cat => {
+      activeCategories.forEach(cat => {
         stripHtml += `
           <button class="cat-chip ${state.selectedCategory === cat.key ? 'active' : ''}" onclick="selectCategory('${cat.key}')">
             ${getIconSvg(cat.icon)}
@@ -1022,8 +1111,8 @@
       strip.innerHTML = stripHtml;
 
       let gridHtml = "";
-      state.categories.forEach(cat => {
-        const count = state.products.filter(p => p.category === cat.key).length;
+      activeCategories.forEach(cat => {
+        const count = state.products.filter(p => p.category === cat.key && p.available !== false).length;
         const bgStyle = cat.bgUrl ? `background-image: url('${cat.bgUrl}');` : "";
         gridHtml += `
           <div class="cat-card" style="${bgStyle}" onclick="selectCategory('${cat.key}', true)">
@@ -1035,6 +1124,10 @@
           </div>`;
       });
       grid.innerHTML = gridHtml;
+
+      const q = (document.getElementById("searchInput").value || "").trim();
+      const showOverview = activeCategories.length > 0 && state.selectedCategory === "all" && !q && !state.onlyFavorites && state.selectedDiets.length === 0;
+      overview.style.display = showOverview ? "block" : "none";
     }
 
     window.selectCategory = function(key, scrollToProducts = false) {
@@ -1064,12 +1157,14 @@
         state.selectedDiets.push(diet);
         btn.classList.add("active");
       }
+      renderCategories();
       renderProducts();
     };
 
     window.toggleFavFilter = function() {
       state.onlyFavorites = !state.onlyFavorites;
       document.getElementById("favFilterBtn").style.background = state.onlyFavorites ? "var(--bg-pill)" : "var(--bg-card)";
+      renderCategories();
       renderProducts();
     };
 
@@ -1093,10 +1188,10 @@
 
     // RENDER PRODUCTOS
     window.renderProducts = function() {
+      renderCategories();
       const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
       const catObj = state.categories.find(c => c.key === state.selectedCategory);
       document.getElementById("productsHeading").textContent = catObj ? catObj.name : "Toda la carta";
-      document.getElementById("categoriesOverview").style.display = (state.selectedCategory === "all" && !q && !state.onlyFavorites && state.selectedDiets.length === 0) ? "block" : "none";
 
       const filtered = state.products.filter(p => {
         if (state.selectedCategory !== "all" && p.category !== state.selectedCategory) return false;
@@ -1112,14 +1207,15 @@
         return true;
       });
 
-      document.getElementById("productsCounter").textContent = `${filtered.length} disponibles`;
+      document.getElementById("productsCounter").textContent = `${filtered.length} ${filtered.length === 1 ? 'elaboración' : 'elaboraciones'}`;
       document.getElementById("favCountBadge").textContent = state.favorites.length;
 
       const grid = document.getElementById("productsGrid");
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">
-          <p style="font-weight:700; color:var(--ink); margin-bottom:6px;">Aún no hay platos visibles con este filtro</p>
-          <p style="font-size:0.85rem;">Prueba a limpiar los filtros o, si eres Kika, entra con <strong>cocinacasakika@gmail.com</strong> para añadir elaboraciones.</p>
+          <p style="font-weight:700; color:var(--ink); margin-bottom:8px;">No hay platos que coincidan con este filtro</p>
+          <p style="font-size:0.86rem; max-width:520px; margin:0 auto 14px;">Elige tus productos y la app generará un WhatsApp para Kika con tu pedido para comprobar disponibilidad. Si no encuentras el plato que buscas, consúltanos por WhatsApp para pedidos especiales.</p>
+          <button class="btn-secondary" onclick="openSpecialOrderWhatsApp()">💬 Consultar pedido especial por WhatsApp</button>
         </div>`;
         return;
       }
@@ -1140,7 +1236,7 @@
         return `
           <article class="prod-card">
             <div class="prod-img-wrap" onclick="openProductDetail('${p.id}')">
-              ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy">` : `<div class="prod-placeholder">🍲<span>Foto artesanal</span></div>`}
+              ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy">` : `<div class="prod-placeholder">🍲<span>Elaboración artesanal</span></div>`}
               ${p.available === false ? `<span class="badge-soldout">Agotado temporalmente</span>` : ""}
               <button class="fav-btn" onclick="toggleFavorite('${p.id}', event)" title="Guardar favorito">${isFav ? "❤️" : "🤍"}</button>
             </div>
@@ -1259,7 +1355,7 @@
 
       const btn = document.getElementById("sendWhatsappBtn");
       btn.disabled = true;
-      btn.textContent = "Registrando pedido...";
+      btn.textContent = "Preparando WhatsApp...";
 
       const totalEur = state.cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
       const notes = (document.getElementById("orderNotes").value || "").trim();
@@ -1282,9 +1378,8 @@
         console.error("Error guardando pedido:", err);
       }
 
-      // FORMATO EXACTO SOLICITADO: Primera línea ID de usuario, luego "hola, soy ..."
       const lines = state.cart.map(i => `• ${i.qty}x ${i.name} (${formatPrice(i.price * i.qty)})`).join("\n");
-      const msg = `${shortUserId}\nhola, soy ${clientName}. Me gustaría encargar en casaKIKA:\n\n${lines}\n\nTotal estimado: ${formatPrice(totalEur)}${notes ? `\nNotas: ${notes}` : ""}\n\n¿Me confirmas disponibilidad? ¡Gracias!`;
+      const msg = `${shortUserId}\nhola, soy ${clientName}. Me gustaría encargar en CasaKika:\n\n${lines}\n\nTotal estimado: ${formatPrice(totalEur)}${notes ? `\nNotas: ${notes}` : ""}\n\n¿Me confirmas disponibilidad? ¡Gracias!`;
 
       const phone = (state.settings.whatsapp_admin || "34600000000").replace(/\D/g, "");
       const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
@@ -1333,7 +1428,7 @@
       if (!state.user) {
         body.innerHTML = `
           <div class="modal-header">
-            <h3 class="modal-title handwritten">Tu cuenta en casaKIKA</h3>
+            <h3 class="modal-title handwritten">Tu cuenta en CasaKika</h3>
             <button class="close-btn" onclick="closeModal('accountModal')">✕</button>
           </div>
           <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:14px;">
@@ -1362,7 +1457,6 @@
         return;
       }
 
-      // Usuario conectado: mostrar perfil e historial
       let ordersHtml = `<p style="font-size:0.84rem; color:var(--ink-muted);">Cargando tus pedidos...</p>`;
       body.innerHTML = `
         <div class="modal-header">
@@ -1370,7 +1464,7 @@
           <button class="close-btn" onclick="closeModal('accountModal')">✕</button>
         </div>
         <p style="font-size:0.82rem; color:var(--ink-muted); margin-bottom:14px;">
-          Tu ID de cliente: <strong>${state.user.uid.slice(0, 8).toUpperCase()}</strong> · ${state.user.email}
+          Tu ID de cliente: <strong>${state.user.uid.slice(0, 8).toUpperCase()}</strong>
         </p>
         <h4 style="font-size:0.95rem; margin-bottom:8px;">Historial de pedidos</h4>
         <div id="userOrdersList">${ordersHtml}</div>
@@ -1445,7 +1539,6 @@
       showToast("Sesión cerrada");
     };
 
-    // COMPRESIÓN AUTOMÁTICA + SUBIDA A CLOUDINARY
     async function compressAndUploadImage(file) {
       const compressedBlob = await new Promise((resolve) => {
         const reader = new FileReader();
@@ -1512,7 +1605,7 @@
           <div class="form-row">
             <div class="form-group">
               <label>Nombre del plato / producto</label>
-              <input type="text" id="prodName" class="form-control" value="${editProd ? editProd.name : ""}" placeholder="Ej. Croquetas de jamón ibérico" />
+              <input type="text" id="prodName" class="form-control" value="${editProd ? editProd.name : ""}" placeholder="Ej. Empanada de atún" />
             </div>
             <div class="form-group">
               <label>Categoría</label>
@@ -1526,7 +1619,7 @@
             </div>
             <div class="form-group">
               <label>Formato / Ración</label>
-              <input type="text" id="prodFormat" class="form-control" value="${editProd ? (editProd.format || "") : ""}" placeholder="Ej. Bandeja 12 uds / Tarro 250g" />
+              <input type="text" id="prodFormat" class="form-control" value="${editProd ? (editProd.format || "") : ""}" placeholder="Ej. Unidad / Tarro 250g" />
             </div>
           </div>
           <div class="form-group">
@@ -1643,12 +1736,11 @@
       renderAdminProducts();
     };
 
-    // GESTIÓN DE CATEGORÍAS Y FONDOS
     function renderAdminCategories() {
       const container = document.getElementById("adminTabContent");
       container.innerHTML = `
         <div style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <p style="font-size:0.84rem; color:var(--ink-muted);">Sube una foto de fondo para cada categoría (se mostrará suavizada con velo crema).</p>
+          <p style="font-size:0.84rem; color:var(--ink-muted);">Sube una foto de fondo para cada categoría. En la tienda solo se muestran las categorías que tienen al menos un producto activo.</p>
           <button class="btn-secondary" onclick="seedCategoriesFirestore()">🔄 Inicializar 26 categorías en Firebase</button>
         </div>
         ${state.categories.map(c => `
@@ -1689,7 +1781,6 @@
       }
     };
 
-    // PEDIDOS RECIBIDOS (ADMIN)
     async function renderAdminOrders() {
       const container = document.getElementById("adminTabContent");
       container.innerHTML = `<p>Cargando pedidos...</p>`;
@@ -1717,11 +1808,14 @@
         </div>`).join("");
     }
 
-    // AJUSTES EDITABLES (WHATSAPP, INSTAGRAM, TEXTOS) + RESPALDO JSON
     function renderAdminSettings() {
       const s = state.settings;
       const container = document.getElementById("adminTabContent");
       container.innerHTML = `
+        <div class="form-group">
+          <label>Nombre en portada</label>
+          <input type="text" id="setStoreName" class="form-control" value="${s.nombre_tienda || "CasaKika"}" />
+        </div>
         <div class="form-group">
           <label>Número de WhatsApp de pedidos (con prefijo 34, sin espacios ni +)</label>
           <input type="text" id="setWhatsapp" class="form-control" value="${s.whatsapp_admin || ""}" placeholder="34600000000" />
@@ -1731,12 +1825,8 @@
           <input type="url" id="setInsta" class="form-control" value="${s.instagram_url || ""}" />
         </div>
         <div class="form-group">
-          <label>Aviso superior</label>
-          <input type="text" id="setBanner" class="form-control" value="${s.aviso_superior || ""}" />
-        </div>
-        <div class="form-group">
-          <label>Mensaje de bienvenida</label>
-          <textarea id="setWelcome" class="form-control" rows="2">${s.mensaje_bienvenida || ""}</textarea>
+          <label>Texto de bienvenida y encargos especiales</label>
+          <textarea id="setWelcome" class="form-control" rows="3">${s.mensaje_bienvenida || DEFAULT_WELCOME}</textarea>
         </div>
         <button class="btn-primary" onclick="saveStoreSettings()">💾 Guardar ajustes</button>
 
@@ -1749,9 +1839,9 @@
 
     window.saveStoreSettings = async function() {
       const newSettings = {
+        nombre_tienda: (document.getElementById("setStoreName").value || "CasaKika").trim(),
         whatsapp_admin: document.getElementById("setWhatsapp").value.trim(),
         instagram_url: document.getElementById("setInsta").value.trim(),
-        aviso_superior: document.getElementById("setBanner").value.trim(),
         mensaje_bienvenida: document.getElementById("setWelcome").value.trim()
       };
       await setDoc(doc(db, "ajustes", "general"), newSettings, { merge: true });
